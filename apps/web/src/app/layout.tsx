@@ -5,6 +5,7 @@ import "./globals.css";
 import { Nav } from "@/components/nav";
 import { MotionPause } from "@/components/motion-pause";
 import { Wordmark } from "@/components/logo";
+import { PulseCA } from "@/components/pulse-ca";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://pulselaunch.fun"),
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 Pulse treasuries are custodial wallets operated by Pulse. Buybacks and liquidity are funded by creator fees and do not guarantee any price
                 outcome. Tokens are speculative and can lose all value.
               </p>
+              <PulseCA />
             </div>
             <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-0 text-[14px] text-muted md:col-span-2 md:grid-cols-3">
               <Link className="inline-flex min-h-[44px] items-center hover:text-pulse-ink" href="/how-it-works">How it works</Link>

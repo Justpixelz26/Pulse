@@ -7,6 +7,7 @@ import { Reveal } from "@/components/reveal";
 import { PulseMark } from "@/components/logo";
 import { loadPlatform } from "@/lib/platform";
 import { Arrow } from "@/components/arrows";
+import { PulseCA } from "@/components/pulse-ca";
 
 export const revalidate = 30;
 
@@ -45,6 +46,7 @@ export default async function Home() {
                 <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round"><path d="M8 5.5v13l10-6.5z" /></svg>
               </Link>
             </div>
+            <PulseCA className="hero-in mt-5 [--d:200ms]" />
           </div>
           <div className="hero-mascot relative mx-auto w-[min(500px,86vw)] md:w-[340px] lg:mr-0 lg:w-full lg:max-w-[540px]">
             <Mascot name="coin" priority className="relative z-10 ml-[14%] w-[86%]" sizes="(min-width: 1024px) 470px, 75vw" />
