@@ -1,0 +1,17 @@
+{
+  "name": "@pulse/blockchain",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": { "typecheck": "tsc -p tsconfig.json" },
+  "dependencies": {
+    "@pulse/shared": "workspace:*",
+    "@pump-fun/pump-sdk": "4.3.1",
+    "@solana/web3.js": "^1.98.4",
+    "@solana/spl-token": "^0.4.15",
+    "bn.js": "^5.2.2"
+  },
+  "devDependencies": { "@types/bn.js": "^5.1.6" }
+}

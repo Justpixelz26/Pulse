@@ -1,0 +1,25 @@
+{
+  "name": "@pulse/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.ts src/treasury-generate.ts --bundle --platform=node --target=node22 --format=cjs --outdir=dist --out-extension:.js=.cjs --sourcemap --external:pg-native && rm -rf dist/migrations && cp -r ../../packages/database/migrations dist/migrations",
+    "start": "node dist/main.cjs",
+    "dev": "pnpm build && node dist/main.cjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "treasury:generate": "node dist/treasury-generate.cjs"
+  },
+  "dependencies": {
+    "@pulse/shared": "workspace:*",
+    "@pulse/blockchain": "workspace:*",
+    "@pulse/treasury": "workspace:*",
+    "@pulse/market-engine": "workspace:*",
+    "@pulse/database": "workspace:*",
+    "@solana/web3.js": "^1.98.4",
+    "@solana/spl-token": "^0.4.15"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

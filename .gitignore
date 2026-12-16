@@ -1,0 +1,16 @@
+node_modules
+.next
+dist
+.env
+.env.*
+!.env.example
+coverage
+test-results
+playwright-report
+*.keypair.json
+keys/
+
+# local QA scripts and build info
+apps/web/.qa-*.mjs
+*.tsbuildinfo
+apps/web/AGENTS.md

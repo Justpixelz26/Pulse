@@ -1,0 +1,35 @@
+{
+  "name": "pulse",
+  "private": true,
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "vitest run",
+    "test:db": "vitest run --config vitest.db.config.ts",
+    "typecheck": "pnpm -r typecheck",
+    "simulate": "pnpm --filter @pulse/simulation run report",
+    "worker": "pnpm --filter @pulse/worker start"
+  },
+  "devDependencies": {
+    "@pulse/blockchain": "workspace:*",
+    "@pulse/database": "workspace:*",
+    "@pulse/market-engine": "workspace:*",
+    "@pulse/shared": "workspace:*",
+    "@pulse/simulation": "workspace:*",
+    "@pulse/treasury": "workspace:*",
+    "@solana/web3.js": "^1.98.4",
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.15.0",
+    "pg": "^8.16.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  },
+  "pnpm": {
+    "overrides": {
+      "toml": ">=5.0.1",
+      "stream-json": ">=3.6.0",
+      "uuid": ">=11.1.1"
+    }
+  }
+}

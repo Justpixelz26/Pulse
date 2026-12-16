@@ -1,0 +1,39 @@
+# Pulse worker on the VPS. Database is Supabase (DATABASE_URL in .env).
+# Start:   docker compose -f infrastructure/docker-compose.yml --env-file infrastructure/.env up -d --build
+services:
+  worker:
+    build:
+      context: ..
+      dockerfile: infrastructure/worker.Dockerfile
+    image: pulse-worker:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TREASURY_KEYPAIR_DIR: /run/secrets/treasury
+      HEALTH_PORT: "8787"
+      HEALTH_HOST: "0.0.0.0" # inside the container only; compose publishes it on 127.0.0.1
+    volumes:
+      # Treasury keys live on the host, outside the repo, mode 0700. Mounted read-only.
+      - /opt/pulse/treasury:/run/secrets/treasury:ro
+    ports:
+      - "127.0.0.1:8787:8787" # health check, local only
+    stop_grace_period: 120s # let an in-flight tick finish before SIGKILL
+    logging:
+      driver: json-file
+      options: { max-size: "20m", max-file: "5" }
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+  # One-off: generate treasury keypairs into the host folder (writes, so not read-only).
+  #   docker compose -f infrastructure/docker-compose.yml --env-file infrastructure/.env run --rm treasury-generate 5
+  treasury-generate:
+    image: pulse-worker:latest
+    profiles: ["tools"]
+    entrypoint: ["node", "--no-deprecation", "dist/treasury-generate.cjs"]
+    environment:
+      TREASURY_KEYPAIR_DIR: /run/secrets/treasury
+    volumes:
+      - /opt/pulse/treasury:/run/secrets/treasury
+    user: "10001"

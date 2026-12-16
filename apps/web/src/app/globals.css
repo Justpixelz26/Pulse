@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+/*
+ * Pulse V2: warm light. Cream page, near-white cards, coral as the one accent.
+ * --color-pulse is the brand coral for marks, icons and fills (non-text, 3:1+).
+ * Text in coral uses --color-pulse-ink, and filled buttons use --color-pulse-btn,
+ * so both pass 4.5:1 with white or cream.
+ */
+@theme {
+  --color-ink: #faf6f2;
+  --color-surface: #fffdfc;
+  --color-raised: #f6eee9;
+  --color-blush: #fce9e4;
+  --color-blush-deep: #f9d9d1;
+  --color-line: #e9e1db;
+  --color-line-soft: #f1eae4;
+  --color-fg: #171717;
+  --color-muted: #626262;
+  --color-faint: #76706b;
+  --color-pulse: #ff4848;
+  --color-pulse-ink: #c92a2a;
+  --color-pulse-btn: #d93636;
+  --color-up: #17803f;
+  --color-up-soft: #e3f4e8;
+  --color-down: #c92a2a;
+  --color-warn: #9a6512;
+  --color-warn-soft: #fbf0dc;
+
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root {
+  color-scheme: light;
+  --gutter: clamp(20px, 5vw, 72px);
+  --shadow-card: 0 1px 2px rgb(120 60 40 / 0.05), 0 14px 36px -18px rgb(160 70 50 / 0.22);
+  --shadow-float: 0 2px 4px rgb(120 60 40 / 0.05), 0 28px 60px -28px rgb(170 70 50 / 0.32);
+}
+
+html {
+  background: var(--color-ink);
+  scroll-behavior: smooth;
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scrollbar-color: #e2d6cd var(--color-ink);
+}
+
+body {
+  min-height: 100dvh;
+  overflow-x: hidden;
+  /* One warm wash at the top of every page; the rest stays flat cream. */
+  background:
+    radial-gradient(ellipse 80% 520px at 70% -120px, rgb(255 222 212 / 0.85), transparent 70%),
+    var(--color-ink);
+  background-repeat: no-repeat;
+}
+
+::selection { background: rgb(255 72 72 / 0.22); color: var(--color-fg); }
+
+:focus-visible { outline: 2px solid var(--color-pulse-ink); outline-offset: 3px; border-radius: 6px; }
+
+/* Plus Jakarta sets wide sidebearings on . and , ; pull them in after a letter at display sizes. */
+.punc { margin-left: -0.06em; }
+
+.tnum { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+
+@layer components {
+.wrap { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: var(--gutter); }
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.h2 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; text-wrap: balance; font-size: clamp(30px, 3.4vw, 48px); }
+
+.wordmark { font-family: var(--font-display); font-weight: 600; letter-spacing: 0.42em; }
+
+a { text-underline-offset: 4px; }
+
+/* Cards: near-white on cream, a hairline and a warm shadow. */
+.panel { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 22px; box-shadow: var(--shadow-card); }
+/* Inner tiles sit inside a panel: tighter radius, no shadow. */
+.tile { background: var(--color-surface); border: 1px solid var(--color-line-soft); border-radius: 16px; }
+.tile-blush { background: var(--color-blush); border-radius: 16px; }
+
+/* Small rounded label: section tags, status pills. Sentence case. */
+.pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 32px; padding: 0 14px; border-radius: 999px;
+  background: var(--color-blush); color: var(--color-pulse-ink);
+  font-size: 14px; font-weight: 600;
+}
+.status {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 12px;
+  border-radius: 999px; border: 1px solid var(--color-line); background: var(--color-surface);
+  font-size: 13px; font-weight: 600; color: var(--color-fg); white-space: nowrap;
+}
+.status-dot { width: 8px; height: 8px; border-radius: 999px; flex: none; }
+
+/* Icon in a soft coral square. */
+.icon-tile { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 16px; background: var(--color-blush); color: var(--color-pulse); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 0 24px; border-radius: 999px;
+  font-weight: 700; font-size: 16px; letter-spacing: -0.005em;
+  transition: background-color 200ms var(--ease-soft), border-color 200ms var(--ease-soft), box-shadow 200ms var(--ease-soft), transform 160ms var(--ease-soft), color 200ms;
+  cursor: pointer; white-space: nowrap;
+}
+.btn:active { transform: translateY(1px) scale(0.985); }
+.btn-primary { background: var(--color-pulse-btn); color: #fff; box-shadow: 0 10px 24px -12px rgb(217 54 54 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.18); }
+.btn-primary:hover { background: #c42e2e; box-shadow: 0 14px 28px -12px rgb(217 54 54 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.18); }
+.btn-ghost, .btn-quiet, .btn-line { border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-fg); }
+.btn-ghost:hover, .btn-quiet:hover, .btn-line:hover { border-color: #d9ccc3; background: #fff; }
+.btn-dark { background: var(--color-fg); color: #fff; }
+.btn-dark:hover { background: #2b2b2b; }
+.btn-sm { min-height: 40px; padding: 0 16px; font-size: 14px; }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn .btn-arrow { transition: transform 200ms var(--ease-soft); }
+.btn:hover .btn-arrow { transform: translateX(3px); }
+
+.field {
+  width: 100%; min-height: 50px;
+  background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 14px;
+  padding: 12px 16px; font-size: 16px; color: var(--color-fg);
+  transition: border-color 160ms, box-shadow 160ms;
+}
+.field::placeholder { color: #a39b95; }
+.field:hover { border-color: #dacdc4; }
+.field:focus-visible { outline: none; border-color: var(--color-pulse); box-shadow: 0 0 0 4px rgb(255 72 72 / 0.14); }
+.field[aria-invalid="true"] { border-color: var(--color-down); }
+
+/* Segmented control: tabs and filters. */
+.seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--color-surface); border: 1px solid var(--color-line); }
+.seg > * { min-height: 40px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--color-muted); transition: background-color 180ms var(--ease-soft), color 180ms; white-space: nowrap; }
+.seg > *:hover { color: var(--color-fg); }
+.seg > [aria-selected="true"], .seg > [aria-pressed="true"], .seg > [aria-current="page"] { background: var(--color-blush); color: var(--color-pulse-ink); }
+}
+
+/* ------------------------------------------------------------------ motion */
+
+/* The hero's one entrance. */
+.hero-in { animation: hero-in 900ms var(--ease-out-expo) var(--d, 0ms) both; }
+@keyframes hero-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.hero-rise { animation: hero-rise 900ms var(--ease-out-expo) both; }
+@keyframes hero-rise { from { transform: translateY(10px); } to { transform: none; } }
+.hero-mascot { animation: mascot-in 1100ms var(--ease-out-expo) var(--d, 120ms) both; }
+@keyframes mascot-in { from { opacity: 0; transform: translateY(22px) scale(0.96); } to { opacity: 1; transform: none; } }
+
+/* Mascots breathe: a slow rise-and-settle from the feet. Every ~7s a quick squish,
+   in place of a blink (the supplied mascots' eyes are closed, smiling arcs). */
+.breathe { transform-origin: 50% 92%; animation: breathe 4.2s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.012, 1.028); } }
+.squish { transform-origin: 50% 92%; animation: squish 7s var(--ease-soft) infinite; }
+@keyframes squish { 0%, 88%, 100% { transform: none; } 91% { transform: scale(1.04, 0.95); } 95% { transform: scale(0.985, 1.025); } }
+.float-slow { animation: float 7.5s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* Coins that travel between steps of the flow. */
+/* Transform and opacity only, so the compositor runs it; paused off screen by MotionPause. */
+.coin-run { position: absolute; width: 26px; height: auto; animation: coin-run 3.6s var(--ease-soft) infinite; opacity: 0; will-change: transform; }
+@keyframes coin-run {
+  0% { transform: translate(0, 4px) rotate(-10deg); opacity: 0; }
+  12% { opacity: 1; }
+  50% { transform: translate(34px, -10px) rotate(0deg); }
+  85% { opacity: 1; }
+  100% { transform: translate(66px, 4px) rotate(10deg); opacity: 0; }
+}
+.motion-off { animation-play-state: paused !important; }
+
+/* Staggered reveal once a section scrolls into view (see components/reveal.tsx). */
+.js .reveal > [data-r] { opacity: 0; transform: translateY(16px); transition: opacity 700ms var(--ease-out-expo), transform 700ms var(--ease-out-expo); transition-delay: calc(var(--i, 0) * 90ms); }
+.js .reveal.is-in > [data-r] { opacity: 1; transform: none; }
+
+/* Route change: content settles in; the header stays put. */
+.route-in { animation: route-in 420ms var(--ease-out-expo) both; }
+@keyframes route-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Hover on linked rows and cards. */
+.lift { transition: border-color 200ms var(--ease-soft), box-shadow 200ms var(--ease-soft), transform 200ms var(--ease-soft); }
+.lift:hover { border-color: #e0d2c9; box-shadow: var(--shadow-float); transform: translateY(-2px); }
+
+.live-dot { position: relative; }
+.live-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 999px; background: currentColor; opacity: 0.25; animation: ping 1.8s var(--ease-soft) infinite; }
+@keyframes ping { 0% { transform: scale(0.6); opacity: 0.35; } 100% { transform: scale(1.8); opacity: 0; } }
+
+/* Inner pages share one top offset under the nav. */
+.page-top { padding-top: clamp(20px, 4vh, 48px); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal > [data-r] { opacity: 1; transform: none; }
+  .coin-run { display: none; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Wallet adapter modal, themed to the palette. */
+.wallet-adapter-modal-wrapper { background: var(--color-surface) !important; color: var(--color-fg) !important; border: 1px solid var(--color-line); border-radius: 22px !important; font-family: var(--font-sans) !important; box-shadow: var(--shadow-float) !important; }
+.wallet-adapter-modal-title { font-family: var(--font-display) !important; color: var(--color-fg) !important; }
+.wallet-adapter-modal-overlay { background: rgb(40 20 14 / 0.35) !important; }
+.wallet-adapter-modal-button-close { background: var(--color-raised) !important; }
+.wallet-adapter-modal-button-close svg { fill: var(--color-muted) !important; }
+.wallet-adapter-button { font-family: var(--font-sans) !important; color: var(--color-fg) !important; border-radius: 14px !important; }
+.wallet-adapter-modal-list .wallet-adapter-button:hover { background: var(--color-blush) !important; }
+.wallet-adapter-modal-list-more { color: var(--color-fg) !important; }
+.wallet-adapter-modal-list-more svg { fill: var(--color-fg) !important; }
+
+/* Engine cycle: one highlight walks the six steps, 1.2s each, cross-fading. Opacity only. Illustrative. */
+.cycle-hl { opacity: 0; animation: cycle-hl 7.2s linear infinite; }
+@keyframes cycle-hl { 0% { opacity: 0; } 3%, 15% { opacity: 1; } 19%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cycle-hl { animation: none; opacity: 0; } }
